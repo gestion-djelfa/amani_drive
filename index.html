@@ -1,486 +1,1014 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AMANI DRIVE | منظومة رقمية للسلامة المرورية</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <style>
-    :root {
-      --bg: #070b12;
-      --surface: #0e1624;
-      --surface-2: #152033;
-      --text: #f3f6fb;
-      --muted: #9fb0c8;
-      --accent: #ef4444;
-      --accent-2: #06b6d4;
-      --ok: #10b981;
-      --border: rgba(255, 255, 255, 0.1);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: "Cairo", sans-serif;
-      background: radial-gradient(circle at 15% 10%, #132238 0%, var(--bg) 55%);
-      color: var(--text);
-      line-height: 1.7;
-      overflow-x: hidden;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      backdrop-filter: blur(14px);
-      background: rgba(7, 11, 18, 0.78);
-      border-bottom: 1px solid var(--border);
-      transition: padding 0.25s ease;
-      padding: 16px 6%;
-    }
-    header.shrink { padding: 10px 6%; }
-
-    .nav {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-    .brand {
-      font-weight: 800;
-      font-size: 1.25rem;
-      letter-spacing: 0.5px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .brand span {
-      width: 11px;
-      height: 11px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 14px var(--accent);
-    }
-    .nav-links {
-      display: flex;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.95rem;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--text); }
-
-    main { max-width: 1200px; margin: 0 auto; padding: 0 6% 80px; }
-
-    .hero {
-      padding: 72px 0 56px;
-      text-align: center;
-      transition: transform 0.35s ease, opacity 0.35s ease;
-    }
-    .badge {
-      display: inline-block;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(6, 182, 212, 0.14);
-      border: 1px solid rgba(6, 182, 212, 0.35);
-      color: #67e8f9;
-      font-size: 0.85rem;
-      margin-bottom: 18px;
-    }
-    h1 {
-      font-size: clamp(2rem, 4.5vw, 3.3rem);
-      font-weight: 800;
-      line-height: 1.25;
-      margin-bottom: 16px;
-    }
-    .hero p {
-      max-width: 760px;
-      margin: 0 auto 28px;
-      color: var(--muted);
-      font-size: 1.08rem;
-    }
-    .actions {
-      display: flex;
-      gap: 12px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-    .btn {
-      border: none;
-      border-radius: 12px;
-      padding: 12px 22px;
-      font-family: inherit;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-      transition: transform 0.18s ease, opacity 0.2s ease;
-    }
-    .btn:hover { transform: translateY(-2px); }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-ghost {
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 16px;
-      margin: 36px 0 64px;
-    }
-    .stat {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
-      text-align: center;
-    }
-    .stat .num { font-size: 2rem; font-weight: 800; color: var(--accent-2); }
-    .stat .lbl { color: var(--muted); font-size: 0.92rem; }
-
-    section { margin-top: 64px; }
-    .sec-title { font-size: 1.65rem; font-weight: 800; margin-bottom: 8px; }
-    .sec-sub { color: var(--muted); margin-bottom: 24px; }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 18px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 24px;
-      opacity: 0;
-      transform: translateY(22px) scale(0.98);
-      filter: blur(4px);
-      transition: all 0.55s ease;
-    }
-    .card.show {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      filter: blur(0);
-    }
-    .card h3 { font-size: 1.15rem; margin-bottom: 8px; color: #fff; }
-    .card p { color: var(--muted); font-size: 0.95rem; }
-
-    .sim-box {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 20px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 26px;
-    }
-    .panel {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px;
-    }
-    .speed-readout {
-      font-size: 2.6rem;
-      font-weight: 800;
-      margin: 10px 0;
-      color: var(--ok);
-    }
-    .speed-readout.warn { color: var(--accent); }
-    input[type="range"], input, select, textarea {
-      width: 100%;
-      margin-top: 8px;
-      font-family: inherit;
-    }
-    input, select, textarea {
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-    }
-    .status-msg {
-      margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: rgba(16, 185, 129, 0.14);
-      color: #6ee7b7;
-      font-size: 0.9rem;
-      display: none;
-    }
-    .status-msg.alert {
-      background: rgba(239, 68, 68, 0.16);
-      color: #fca5a5;
-    }
-
-    .reports-list {
-      margin-top: 18px;
-      display: grid;
-      gap: 12px;
-    }
-    .report-item {
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .pill {
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      background: rgba(6, 182, 212, 0.18);
-      color: #67e8f9;
-      align-self: flex-start;
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 28px 6%;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-  </style>
-</head>
-<body>
-  <header id="header">
-    <nav class="nav">
-      <div class="brand"><span></span> AMANI DRIVE</div>
-      <div class="nav-links">
-        <a href="#pillars">المنظومة</a>
-        <a href="#simulator">محاكي السرعة و SOS</a>
-        <a href="#report">AMANI REPORT</a>
-      </div>
-    </nav>
-  </header>
-
-  <main>
-    <section class="hero" id="hero">
-      <div class="badge">الأمان يبدأ قبل الانطلاق • إعداد: باكرية إدريس</div>
-      <h1>من تطبيق لحماية السائق إلى منظومة رقمية للسلامة المرورية</h1>
-      <p>
-        منصة وقائية تجمع التنبيهات الذكية، خريطة المخاطر، زر الطوارئ العائلي، ومتابعة بلاغات الطرق
-        مع احترام الخصوصية والمرجع الرسمي لخدمات الطوارئ.
-      </p>
-      <div class="actions">
-        <a class="btn btn-primary" href="#simulator">جرّب المحاكي و SOS</a>
-        <a class="btn btn-ghost" href="#report">إرسال بلاغ طريق</a>
-      </div>
-    </section>
-
-    <div class="stats">
-      <div class="stat">
-        <div class="num" data-target="100">0</div>
-        <div class="lbl">مستخدم تجريبي مستهدف (الجلفة)</div>
-      </div>
-      <div class="stat">
-        <div class="num" data-target="30">0</div>
-        <div class="lbl">مركبة في التجربة الميدانية</div>
-      </div>
-      <div class="stat">
-        <div class="num" data-target="3">0</div>
-        <div class="lbl">مكونات متكاملة (APP / BOX / ROAD)</div>
-      </div>
-    </div>
-
-    <section id="pillars">
-      <h2 class="sec-title">مكونات المنظومة</h2>
-      <p class="sec-sub">تكامل عملي يبدأ من السائق وصولاً إلى المؤسسات ورقمنة الطرق.</p>
-      <div class="grid-3">
-        <article class="card">
-          <h3>AMANI DRIVE APP</h3>
-          <p>مراقبة القيادة، تنبيهات السرعة الوقائية، نظام النقاط AMANI POINTS، وتذكيرات الصيانة.</p>
-        </article>
-        <article class="card">
-          <h3>AMANI BOX</h3>
-          <p>جهاز مستقل داخل المركبة لرفع استمرارية جمع البيانات والاتصال في المراحل المتقدمة.</p>
-        </article>
-        <article class="card">
-          <h3>AMANI ROAD</h3>
-          <p>تحليل مؤشرات الطرق والبلاغات المجمعة لدعم الوقاية وتحديد أولويات الصيانة بالتنسيق الرسمي.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="simulator">
-      <h2 class="sec-title">محاكي التنبيه و SOS العائلي</h2>
-      <p class="sec-sub">اختبار توضيحي للتنبيه الوقائي ومشاركة الموقع عند الطوارئ.</p>
-      <div class="sim-box">
-        <div class="panel">
-          <h3>تنبيه السرعة الوقائي</h3>
-          <div class="speed-readout" id="speedReadout">70 كم/س</div>
-          <label for="speedRange">الحد القانوني المرجعي: 90 كم/س</label>
-          <input type="range" id="speedRange" min="0" max="150" value="70" />
-          <div class="status-msg alert" id="speedAlert">
-            تحذير وقائي: تم تجاوز الحد المرجعي للسرعة (90 كم/س).
-          </div>
-        </div>
-
-        <div class="panel">
-          <h3>زر SOS العائلي</h3>
-          <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 14px;">
-            إرسال موقع تقريبي لجهات الاتصال المحددة مسبقاً (تنبيه تجريبي وليس بديلاً عن الطوارئ الرسمية).
-          </p>
-          <button class="btn btn-primary" id="sosBtn" type="button">تفعيل SOS العائلي</button>
-          <div class="status-msg alert" id="sosMsg"></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="report">
-      <h2 class="sec-title">AMANI REPORT – بلّغ عن خطر</h2>
-      <p class="sec-sub">أضف بلاغاً حول حفر، عوائق، مياه، أو تعطل إنارة مع تتبع حالته محلياً.</p>
-      <form class="sim-box" id="reportForm">
-        <div class="panel">
-          <label for="issueType">نوع المشكلة</label>
-          <select id="issueType" required>
-            <option value="حفر وتلف الطريق">حفر وتلف الطريق</option>
-            <option value="عوائق ومياه">عوائق ومياه</option>
-            <option value="إشارات وإنارة">إشارات وإنارة</option>
-          </select>
-
-          <label for="locationInput" style="display:block; margin-top:12px;">الموقع / المقطع</label>
-          <input id="locationInput" type="text" placeholder="مثال: مدخل الجلفة الشمالي" required />
-        </div>
-
-        <div class="panel">
-          <label for="descInput">وصف مختصر</label>
-          <textarea id="descInput" rows="3" placeholder="صف المشكلة باختصار..." required></textarea>
-          <button class="btn btn-primary" style="margin-top: 12px;" type="submit">إرسال البلاغ</button>
-          <div class="status-msg" id="reportMsg">تم تسجيل البلاغ وحالته: قيد التحقق.</div>
-        </div>
-      </form>
-
-      <div class="reports-list" id="reportsList"></div>
-    </section>
-  </main>
-
-  <footer>
-    AMANI DRIVE — نموذج أولي تفاعلي للعرض التوضيحي (الأمان يبدأ قبل الانطلاق)
-  </footer>
-
-  <script>
-    const header = document.getElementById("header");
-    const hero = document.getElementById("hero");
-    window.addEventListener("scroll", () => {
-      const y = window.scrollY;
-      header.classList.toggle("shrink", y > 40);
-      const scale = Math.max(0.94, 1 - y * 0.00025);
-      const opacity = Math.max(0.45, 1 - y * 0.0012);
-      hero.style.transform = `scale(${scale})`;
-      hero.style.opacity = opacity;
-    });
-
-    const cards = document.querySelectorAll(".card");
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) entry.target.classList.add("show");
-      });
-    }, { threshold: 0.15 });
-    cards.forEach((c) => observer.observe(c));
-
-    const counters = document.querySelectorAll(".num");
-    let counted = false;
-    const statsObs = new IntersectionObserver((entries) => {
-      if (entries.some((e) => e.isIntersecting) && !counted) {
-        counted = true;
-        counters.forEach((el) => {
-          const target = Number(el.dataset.target);
-          let current = 0;
-          const step = Math.max(1, Math.ceil(target / 30));
-          const timer = setInterval(() => {
-            current += step;
-            if (current >= target) {
-              el.textContent = target;
-              clearInterval(timer);
-            } else {
-              el.textContent = current;
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AMANI DRIVE | الأمان يبدأ قبل الانطلاق</title>
+    <!-- خطوط عربية عصرية (Cairo) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- أيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#050b14',
+                            900: '#0a1628',
+                            800: '#0f213d',
+                            700: '#162f54',
+                        },
+                        electric: '#3b82f6',
+                        safe: '#10b981',
+                        alert: '#ef4444',
+                    }
+                }
             }
-          }, 30);
-        });
-      }
-    }, { threshold: 0.3 });
-    if (counters.length) statsObs.observe(counters[0].parentElement);
+        }
+    </script>
 
-    const speedRange = document.getElementById("speedRange");
-    const speedReadout = document.getElementById("speedReadout");
-    const speedAlert = document.getElementById("speedAlert");
-    const updateSpeed = () => {
-      const val = Number(speedRange.value);
-      speedReadout.textContent = `${val} كم/س`;
-      const over = val > 90;
-      speedReadout.classList.toggle("warn", over);
-      speedAlert.style.display = over ? "block" : "none";
-    };
-    speedRange.addEventListener("input", updateSpeed);
-    updateSpeed();
+    <style>
+        /* إعدادات عامة */
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #050b14;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
 
-    const sosBtn = document.getElementById("sosBtn");
-    const sosMsg = document.getElementById("sosMsg");
-    sosBtn.addEventListener("click", () => {
-      const time = new Date().toLocaleTimeString("ar-DZ");
-      sosMsg.textContent = `تم إرسال تنبيه SOS تجريبي إلى جهات الاتصال المحددة الساعة ${time}.`;
-      sosMsg.style.display = "block";
-    });
+        /* خلفية شبكية مضيئة ناعمة */
+        .bg-grid-pattern {
+            background-image: 
+                linear-gradient(to right, rgba(59, 130, 246, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(59, 130, 246, 0.05) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
 
-    const STORAGE_KEY = "amani_drive_reports_v1";
-    const reportForm = document.getElementById("reportForm");
-    const reportsList = document.getElementById("reportsList");
-    const reportMsg = document.getElementById("reportMsg");
+        /* 1. Shrink Header (Glassmorphism) */
+        .header-glass {
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .header-shrunk {
+            background-color: rgba(5, 11, 20, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(59, 130, 246, 0.2);
+            padding-top: 0.75rem !important;
+            padding-bottom: 0.75rem !important;
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+        }
 
-    const loadReports = () => {
-      try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [
-          { type: "حفر وتلف الطريق", location: "الجلفة - الطريق الوطني 1", desc: "تشققات تحتاج متابعة", status: "قيد التحقق" }
-        ];
-      } catch {
-        return [];
-      }
-    };
+        /* 2. Zoom Out Hero */
+        .hero-wrapper {
+            transform-origin: center top;
+            transition: transform 0.1s ease-out, opacity 0.1s ease-out;
+            will-change: transform, opacity;
+        }
 
-    const renderReports = () => {
-      const items = loadReports();
-      reportsList.innerHTML = items.map((r) => `
-        <div class="report-item">
-          <div>
-            <strong>${r.type}</strong> — <span>${r.location}</span>
-            <div style="color: var(--muted); font-size: 0.9rem;">${r.desc}</div>
-          </div>
-          <span class="pill">${r.status}</span>
+        /* 3. Blur In Animation */
+        .blur-in {
+            opacity: 0;
+            filter: blur(14px);
+            transform: translateY(25px);
+            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                        filter 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .blur-in.is-visible {
+            opacity: 1;
+            filter: blur(0);
+            transform: translateY(0);
+        }
+
+        /* 4. Stacking Cards */
+        .stack-card {
+            position: sticky;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .stack-card-1 { top: 96px; z-index: 10; }
+        .stack-card-2 { top: 120px; z-index: 20; }
+        .stack-card-3 { top: 144px; z-index: 30; }
+
+        /* 5. Tilt In 3D Animation */
+        .tilt-perspective {
+            perspective: 1200px;
+        }
+        .tilt-in {
+            opacity: 0;
+            transform: rotateX(28deg) translateY(50px) scale(0.95);
+            transform-origin: center bottom;
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+                        transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .tilt-in.is-visible {
+            opacity: 1;
+            transform: rotateX(0deg) translateY(0) scale(1);
+        }
+
+        /* توهج البطاقات */
+        .glow-blue {
+            box-shadow: 0 0 40px -10px rgba(59, 130, 246, 0.25);
+        }
+        .glow-safe {
+            box-shadow: 0 0 40px -10px rgba(16, 185, 129, 0.25);
+        }
+        .glow-alert {
+            box-shadow: 0 0 40px -10px rgba(239, 68, 68, 0.35);
+        }
+
+        /* تنسيق منزلق السرعة */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            height: 10px;
+            border-radius: 999px;
+            background: linear-gradient(to left, #10b981 0%, #10b981 55%, #f59e0b 65%, #ef4444 100%);
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            margin-top: -8px;
+            background-color: #ffffff;
+            height: 26px;
+            width: 26px;
+            border-radius: 50%;
+            border: 3px solid #3b82f6;
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.8);
+            transition: transform 0.15s ease;
+        }
+        input[type="range"]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+
+        /* نبض زر SOS */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.9); opacity: 0.8; }
+            100% { transform: scale(1.45); opacity: 0; }
+        }
+        .sos-ring::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            border: 2px solid #ef4444;
+            animation: pulse-ring 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+
+        /* تخصيص شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050b14;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1e3a5f;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3b82f6;
+        }
+    </style>
+</head>
+<body class="bg-navy-950 text-slate-100 bg-grid-pattern selection:bg-electric selection:text-white">
+
+    <!-- ==================== 1. شريط التنقل المتقلص (Shrink Header) ==================== -->
+    <header id="main-header" class="header-glass fixed top-0 left-0 right-0 z-50 py-5 px-4 sm:px-8">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <!-- الشعار -->
+            <a href="#hero" class="flex items-center gap-3 group">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-electric to-blue-700 flex items-center justify-center shadow-lg shadow-electric/30 group-hover:scale-105 transition">
+                    <i class="fa-solid fa-shield-halved text-white text-lg"></i>
+                </div>
+                <div>
+                    <span class="text-xl font-black tracking-wide text-white">AMANI <span class="text-electric">DRIVE</span></span>
+                    <span class="block text-[10px] text-slate-400 font-semibold -mt-1">الأمان يبدأ قبل الانطلاق</span>
+                </div>
+            </a>
+
+            <!-- روابط التنقل (سطح المكتب) -->
+            <nav class="hidden lg:flex items-center gap-7 text-sm font-semibold text-slate-300">
+                <a href="#problem" class="hover:text-electric transition">المشكلة والحل</a>
+                <a href="#ecosystem" class="hover:text-electric transition">المنظومة</a>
+                <a href="#simulator" class="hover:text-electric transition">محاكي السرعة و SOS</a>
+                <a href="#report" class="hover:text-electric transition">AMANI REPORT</a>
+                <a href="#stats" class="hover:text-electric transition">التجربة والميزانية</a>
+                <a href="#tech" class="hover:text-electric transition">التقنيات والخصوصية</a>
+            </nav>
+
+            <!-- زر الإجراء -->
+            <div class="flex items-center gap-3">
+                <a href="#report" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-electric/15 hover:bg-electric text-electric hover:text-white border border-electric/40 text-sm font-bold transition duration-300">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    بلّغ عن خطر
+                </a>
+                <!-- زر القائمة للهواتف -->
+                <button id="mobile-menu-btn" class="lg:hidden w-10 h-10 rounded-xl bg-navy-800 border border-slate-700 flex items-center justify-center text-white">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
         </div>
-      `).join("");
-    };
 
-    reportForm.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const items = loadReports();
-      items.unshift({
-        type: document.getElementById("issueType").value,
-        location: document.getElementById("locationInput").value.trim(),
-        desc: document.getElementById("descInput").value.trim(),
-        status: "قيد التحقق"
-      });
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(items.slice(0, 20)));
-      reportForm.reset();
-      reportMsg.style.display = "block";
-      renderReports();
-    });
+        <!-- قائمة الهاتف المنسدلة -->
+        <div id="mobile-menu" class="hidden lg:hidden mt-4 p-4 rounded-2xl bg-navy-900/95 backdrop-blur-xl border border-slate-700/80 shadow-2xl">
+            <nav class="flex flex-col gap-3 text-sm font-semibold text-slate-200">
+                <a href="#problem" class="mobile-link py-2 px-3 rounded-lg hover:bg-navy-800">المشكلة والاحتياج</a>
+                <a href="#ecosystem" class="mobile-link py-2 px-3 rounded-lg hover:bg-navy-800">المنظومة المتكاملة</a>
+                <a href="#simulator" class="mobile-link py-2 px-3 rounded-lg hover:bg-navy-800">محاكي السرعة و SOS</a>
+                <a href="#report" class="mobile-link py-2 px-3 rounded-lg hover:bg-navy-800 text-electric">خدمة AMANI REPORT</a>
+                <a href="#stats" class="mobile-link py-2 px-3 rounded-lg hover:bg-navy-800">تجربة الجلفة والميزانية</a>
+                <a href="#tech" class="mobile-link py-2 px-3 rounded-lg hover:bg-navy-800">التقنيات والخصوصية</a>
+            </nav>
+        </div>
+    </header>
 
-    renderReports();
-  </script>
+    <!-- ==================== 2. قسم الهيرو المتقلص (Zoom Out Hero) ==================== -->
+    <section id="hero" class="relative min-h-screen flex items-center justify-center pt-24 pb-16 px-4 sm:px-8 overflow-hidden">
+        <!-- توهجات خلفية -->
+        <div class="absolute top-1/4 -right-20 w-96 h-96 bg-electric/20 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-1/4 -left-20 w-96 h-96 bg-safe/15 rounded-full blur-[120px] pointer-events-none"></div>
+
+        <div id="hero-zoom-target" class="hero-wrapper relative z-10 max-w-5xl mx-auto text-center">
+            <!-- شارة تعريفية -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-navy-800/80 border border-electric/30 text-electric text-xs sm:text-sm font-bold mb-6 shadow-lg">
+                <span class="w-2 h-2 rounded-full bg-safe animate-pulse"></span>
+                مشروع تكنولوجي جزائري للسلامة المرورية الرقمية
+            </div>
+
+            <!-- العنوان الرئيسي -->
+            <h1 class="text-5xl sm:text-7xl lg:text-8xl font-black tracking-tight text-white mb-6 leading-tight">
+                AMANI <span class="text-transparent bg-clip-text bg-gradient-to-l from-electric via-blue-400 to-safe">DRIVE</span>
+            </h1>
+
+            <!-- الشعار -->
+            <p class="text-lg sm:text-2xl text-slate-300 font-medium max-w-3xl mx-auto leading-relaxed mb-4">
+                من تطبيق لحماية السائق إلى منظومة رقمية للسلامة المرورية
+            </p>
+            <p class="text-base sm:text-xl text-safe font-bold mb-8">
+                "الأمان يبدأ قبل الانطلاق"
+            </p>
+
+            <!-- إعداد الطالب -->
+            <div class="inline-flex items-center gap-3 px-5 py-2.5 rounded-2xl bg-navy-900/90 border border-slate-700/70 mb-10">
+                <div class="w-9 h-9 rounded-full bg-electric/20 flex items-center justify-center text-electric">
+                    <i class="fa-solid fa-user-graduate"></i>
+                </div>
+                <div class="text-right">
+                    <span class="block text-xs text-slate-400">من إعداد الطالب</span>
+                    <span class="text-sm font-bold text-white">باكرية ادريس <span class="text-electric font-normal mr-1">@bakria_idris</span></span>
+                </div>
+            </div>
+
+            <!-- الأزرار التفاعلية -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#ecosystem" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-l from-electric to-blue-600 hover:from-blue-600 hover:to-electric text-white font-bold text-base shadow-xl shadow-electric/30 flex items-center justify-center gap-3 transition transform hover:-translate-y-1">
+                    <i class="fa-solid fa-compass"></i>
+                    استكشف المنظومة
+                </a>
+                <a href="#report" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-navy-800/90 hover:bg-navy-700 text-white font-bold text-base border border-slate-600 hover:border-alert/60 flex items-center justify-center gap-3 transition transform hover:-translate-y-1">
+                    <i class="fa-solid fa-triangle-exclamation text-alert"></i>
+                    تجربة الإبلاغ عن خطر (AMANI REPORT)
+                </a>
+            </div>
+
+            <!-- مؤشر التمرير -->
+            <div class="mt-16 flex flex-col items-center gap-2 text-slate-500 text-xs font-semibold">
+                <span>مرر للأسفل لاستكشاف التأثيرات والمشروع</span>
+                <i class="fa-solid fa-chevron-down animate-bounce text-electric"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. المشكلة والاحتياج (Blur In) ==================== -->
+    <section id="problem" class="py-24 px-4 sm:px-8 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-16 blur-in">
+                <span class="text-electric font-bold text-sm uppercase tracking-wider">التحديات اليومية</span>
+                <h2 class="text-3xl sm:text-5xl font-black text-white mt-2 mb-4">المشكلة والاحتياج</h2>
+                <p class="text-slate-400 text-base sm:text-lg leading-relaxed">
+                    تواجه طرقاتنا تحديات يومية مترابطة تتطلب حلولاً وقائية ذكية تجمع بين التوعية، التنبيه المسبق، وسرعة الاستجابة.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- 01 -->
+                <div class="blur-in p-7 rounded-3xl bg-navy-900/80 border border-slate-800 hover:border-alert/50 transition group relative overflow-hidden" style="transition-delay: 0.05s;">
+                    <span class="text-6xl font-black text-slate-800/70 absolute top-3 left-4 group-hover:text-alert/20 transition">01</span>
+                    <div class="w-14 h-14 rounded-2xl bg-alert/15 text-alert flex items-center justify-center text-2xl mb-6 border border-alert/20">
+                        <i class="fa-solid fa-gauge-high"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">سلوك القيادة</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        السرعة المفرطة، الفرملة المفاجئة، والتشتت أثناء السياقة ترفع بشكل مباشر من مستوى المخاطر والحوادث.
+                    </p>
+                </div>
+
+                <!-- 02 -->
+                <div class="blur-in p-7 rounded-3xl bg-navy-900/80 border border-slate-800 hover:border-electric/50 transition group relative overflow-hidden" style="transition-delay: 0.15s;">
+                    <span class="text-6xl font-black text-slate-800/70 absolute top-3 left-4 group-hover:text-electric/20 transition">02</span>
+                    <div class="w-14 h-14 rounded-2xl bg-electric/15 text-electric flex items-center justify-center text-2xl mb-6 border border-electric/20">
+                        <i class="fa-solid fa-kit-medical"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">الاستجابة</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        الحاجة الماسة إلى تسهيل طلب المساعدة ومشاركة الموقع الجغرافي بدقة وسرعة عند وقوع أي طارئ أو حادث.
+                    </p>
+                </div>
+
+                <!-- 03 -->
+                <div class="blur-in p-7 rounded-3xl bg-navy-900/80 border border-slate-800 hover:border-amber-500/50 transition group relative overflow-hidden" style="transition-delay: 0.25s;">
+                    <span class="text-6xl font-black text-slate-800/70 absolute top-3 left-4 group-hover:text-amber-500/20 transition">03</span>
+                    <div class="w-14 h-14 rounded-2xl bg-amber-500/15 text-amber-400 flex items-center justify-center text-2xl mb-6 border border-amber-500/20">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">المعلومات</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        نقص التنبيه المسبق حول النقاط السوداء، الأشغال، المنعرجات الخطيرة، وظروف الطريق المتغيرة.
+                    </p>
+                </div>
+
+                <!-- 04 -->
+                <div class="blur-in p-7 rounded-3xl bg-navy-900/80 border border-slate-800 hover:border-safe/50 transition group relative overflow-hidden" style="transition-delay: 0.35s;">
+                    <span class="text-6xl font-black text-slate-800/70 absolute top-3 left-4 group-hover:text-safe/20 transition">04</span>
+                    <div class="w-14 h-14 rounded-2xl bg-safe/15 text-safe flex items-center justify-center text-2xl mb-6 border border-safe/20">
+                        <i class="fa-solid fa-building-shield"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-3">المؤسسات</h3>
+                    <p class="text-slate-400 text-sm leading-relaxed">
+                        صعوبة بناء رؤية موحدة ودقيقة لمؤشرات سلامة أساطيل المركبات وتقارير السلوك والصيانة الدورية.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. المنظومة المتكاملة (Stacking Cards) ==================== -->
+    <section id="ecosystem" class="py-24 px-4 sm:px-8 relative bg-navy-900/40">
+        <div class="max-w-5xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-16 blur-in">
+                <span class="text-safe font-bold text-sm uppercase tracking-wider">الحل المقترح</span>
+                <h2 class="text-3xl sm:text-5xl font-black text-white mt-2 mb-4">منظومة من ثلاثة مكونات</h2>
+                <p class="text-slate-400 text-base sm:text-lg">
+                    تتكامل المكونات عبر منصة رقمية موحدة لتحليل البيانات وإدارة التنبيهات والتقارير (مرر لمشاهدة تكدس البطاقات).
+                </p>
+            </div>
+
+            <div class="flex flex-col gap-10 pb-12">
+                <!-- Card 1: AMANI DRIVE APP -->
+                <div class="stack-card stack-card-1 rounded-3xl bg-gradient-to-br from-navy-800 to-navy-900 border border-electric/40 p-8 sm:p-10 glow-blue">
+                    <div class="flex flex-col lg:flex-row gap-8 items-start lg:items-center">
+                        <div class="w-20 h-20 rounded-2xl bg-electric/20 border border-electric/40 flex items-center justify-center text-electric text-4xl shrink-0">
+                            <i class="fa-solid fa-mobile-screen-button"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex flex-wrap items-center gap-3 mb-2">
+                                <span class="px-3 py-1 rounded-full bg-electric/20 text-electric text-xs font-bold">المكون الأول • جاهز للنسخة الأولية (MVP)</span>
+                            </div>
+                            <h3 class="text-2xl sm:text-3xl font-black text-white mb-3">AMANI DRIVE APP</h3>
+                            <p class="text-slate-300 mb-6 leading-relaxed">
+                                تطبيق الهاتف الذكي للسائق يجمع الوقاية، التنبيه، والطوارئ في واجهة بسيطة تركز على سهولة الاستخدام.
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-sm">
+                                <div class="flex items-center gap-2 text-slate-200 bg-navy-950/60 p-3 rounded-xl border border-slate-700/60">
+                                    <i class="fa-solid fa-chart-line text-electric"></i> مراقبة ومؤشرات القيادة
+                                </div>
+                                <div class="flex items-center gap-2 text-slate-200 bg-navy-950/60 p-3 rounded-xl border border-slate-700/60">
+                                    <i class="fa-solid fa-gauge text-amber-400"></i> تنبيه السرعة القانونية
+                                </div>
+                                <div class="flex items-center gap-2 text-slate-200 bg-navy-950/60 p-3 rounded-xl border border-slate-700/60">
+                                    <i class="fa-solid fa-phone-volume text-alert"></i> زر SOS العائلي
+                                </div>
+                                <div class="flex items-center gap-2 text-slate-200 bg-navy-950/60 p-3 rounded-xl border border-slate-700/60">
+                                    <i class="fa-solid fa-map-pin text-electric"></i> خريطة المخاطر والمنعرجات
+                                </div>
+                                <div class="flex items-center gap-2 text-slate-200 bg-navy-950/60 p-3 rounded-xl border border-slate-700/60">
+                                    <i class="fa-solid fa-award text-safe"></i> نظام نقاط AMANI POINTS
+                                </div>
+                                <div class="flex items-center gap-2 text-slate-200 bg-navy-950/60 p-3 rounded-xl border border-slate-700/60">
+                                    <i class="fa-solid fa-wrench text-slate-400"></i> تذكيرات الصيانة الدورية
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: AMANI BOX -->
+                <div class="stack-card stack-card-2 rounded-3xl bg-gradient-to-br from-navy-800 to-navy-900 border border-safe/40 p-8 sm:p-10 glow-safe">
+                    <div class="flex flex-col lg:flex-row gap-8 items-start lg:items-center">
+                        <div class="w-20 h-20 rounded-2xl bg-safe/20 border border-safe/40 flex items-center justify-center text-safe text-4xl shrink-0">
+                            <i class="fa-solid fa-microchip"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex flex-wrap items-center gap-3 mb-2">
+                                <span class="px-3 py-1 rounded-full bg-safe/20 text-safe text-xs font-bold">المكون الثاني • مرحلة التوسع</span>
+                            </div>
+                            <h3 class="text-2xl sm:text-3xl font-black text-white mb-3">AMANI BOX</h3>
+                            <p class="text-slate-300 mb-6 leading-relaxed">
+                                جهاز ذكي مستقل يُركب داخل المركبة لتحسين استمرارية جمع البيانات والاتصال دون الاعتماد الكلي على هاتف السائق، مما يجعله مثالياً لإدارة أساطيل الشركات والمؤسسات.
+                            </p>
+                            <div class="flex flex-wrap gap-3 text-sm">
+                                <span class="px-4 py-2 rounded-xl bg-navy-950/60 border border-slate-700 text-slate-200"><i class="fa-solid fa-satellite text-safe ml-2"></i> تتبع GPS مستمر</span>
+                                <span class="px-4 py-2 rounded-xl bg-navy-950/60 border border-slate-700 text-slate-200"><i class="fa-solid fa-car-burst text-safe ml-2"></i> مستشعرات صدمات وحركة</span>
+                                <span class="px-4 py-2 rounded-xl bg-navy-950/60 border border-slate-700 text-slate-200"><i class="fa-solid fa-truck-fast text-safe ml-2"></i> تقارير أساطيل المؤسسات</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: AMANI ROAD -->
+                <div class="stack-card stack-card-3 rounded-3xl bg-gradient-to-br from-navy-800 to-navy-900 border border-purple-500/40 p-8 sm:p-10 shadow-2xl">
+                    <div class="flex flex-col lg:flex-row gap-8 items-start lg:items-center">
+                        <div class="w-20 h-20 rounded-2xl bg-purple-500/20 border border-purple-500/40 flex items-center justify-center text-purple-400 text-4xl shrink-0">
+                            <i class="fa-solid fa-road"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex flex-wrap items-center gap-3 mb-2">
+                                <span class="px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 text-xs font-bold">المكون الثالث • الرؤية المستقبلية</span>
+                            </div>
+                            <h3 class="text-2xl sm:text-3xl font-black text-white mb-3">AMANI ROAD</h3>
+                            <p class="text-slate-300 mb-4 leading-relaxed">
+                                رؤية مستقبلية لرقمنة الطرق وربط المعلومات بمراكز المراقبة المختصة عبر اتفاقيات وصلاحيات قانونية. لا يستهدف المشروع إلغاء الرادارات المعتمدة؛ بل يكمل دورها بحلول رقمية وقائية.
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+                                <div class="p-3 rounded-xl bg-navy-950/60 border border-slate-700 text-slate-300">
+                                    <strong class="text-purple-300 block mb-1">قاعدة بيانات الطرق</strong>
+                                    حدود السرعة، الأشغال، النقاط السوداء.
+                                </div>
+                                <div class="p-3 rounded-xl bg-navy-950/60 border border-slate-700 text-slate-300">
+                                    <strong class="text-purple-300 block mb-1">مراكز المراقبة</strong>
+                                    تبادل بيانات محددة وفق صلاحيات قانونية.
+                                </div>
+                                <div class="p-3 rounded-xl bg-navy-950/60 border border-slate-700 text-slate-300">
+                                    <strong class="text-purple-300 block mb-1">تحليل المؤشرات</strong>
+                                    تقارير مجمعة لفهم مخاطر الطرق.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. محاكي تنبيه السرعة وزر SOS العائلي ==================== -->
+    <section id="simulator" class="py-24 px-4 sm:px-8 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-14 blur-in">
+                <span class="text-electric font-bold text-sm uppercase tracking-wider">تجربة تفاعلية حية</span>
+                <h2 class="text-3xl sm:text-5xl font-black text-white mt-2 mb-4">آلية تنبيه السرعة والطوارئ</h2>
+                <p class="text-slate-400 text-base">
+                    جرب بنفسك كيف يقوم تطبيق AMANI DRIVE بمقارنة سرعة المركبة بالحد القانوني للطريق وتنبيه السائق وقائياً، وكيف يعمل زر SOS العائلي.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- محاكي السرعة -->
+                <div id="speed-card" class="blur-in rounded-3xl bg-navy-900/90 border border-slate-700/80 p-8 transition-all duration-300">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-gauge-high text-electric"></i> محاكي تنبيه السرعة الوقائي
+                        </h3>
+                        <span class="px-3 py-1 rounded-full bg-navy-800 border border-slate-600 text-xs font-bold text-slate-300">
+                            الحد القانوني: <span class="text-white">80 كم/س</span>
+                        </span>
+                    </div>
+
+                    <!-- شاشة العداد -->
+                    <div class="flex flex-col items-center justify-center py-8 px-4 rounded-2xl bg-navy-950 border border-slate-800 mb-6 relative overflow-hidden">
+                        <div class="text-center">
+                            <span id="speed-value" class="text-7xl sm:text-8xl font-black text-safe transition-colors duration-300">60</span>
+                            <span class="block text-slate-400 font-bold text-lg mt-1">كم / ساعة</span>
+                        </div>
+                        
+                        <!-- رسالة الحالة -->
+                        <div id="speed-status-badge" class="mt-6 px-5 py-2 rounded-full bg-safe/15 border border-safe/40 text-safe font-bold text-sm flex items-center gap-2 transition-all duration-300">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>سرعة آمنة ضمن الحد القانوني</span>
+                        </div>
+                    </div>
+
+                    <!-- المنزلق -->
+                    <div class="mb-4">
+                        <div class="flex justify-between text-xs text-slate-400 font-bold mb-2">
+                            <span>0 كم/س</span>
+                            <span class="text-safe">80 كم/س (الحد)</span>
+                            <span class="text-alert">140 كم/س</span>
+                        </div>
+                        <input id="speed-slider" type="range" min="0" max="140" value="60" class="w-full">
+                    </div>
+
+                    <p class="text-xs text-slate-500 mt-4 leading-relaxed">
+                        <i class="fa-solid fa-circle-info ml-1 text-electric"></i>
+                        ملاحظة: تنبيه وقائي للسائق لمساعدته على اتخاذ قرار أفضل، وليس بديلاً عن أجهزة القياس الرسمية ولا يُرسل أي بلاغات عقابية آلية.
+                    </p>
+                </div>
+
+                <!-- زر SOS العائلي -->
+                <div class="blur-in rounded-3xl bg-navy-900/90 border border-slate-700/80 p-8 flex flex-col justify-between" style="transition-delay: 0.15s;">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                                <i class="fa-solid fa-truck-medical text-alert"></i> زر SOS العائلي
+                            </h3>
+                            <span class="px-3 py-1 rounded-full bg-alert/15 text-alert border border-alert/30 text-xs font-bold">
+                                مشاركة الموقع الفوري
+                            </span>
+                        </div>
+                        <p class="text-slate-400 text-sm mb-8 leading-relaxed">
+                            عند الضغط على زر الطوارئ، يقوم التطبيق بإرسال موقعك الجغرافي (GPS) فوراً إلى جهات الاتصال العائلية التي قمت بتحديدها مسبقاً لطلب المساعدة.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col items-center justify-center py-6">
+                        <button id="sos-btn" class="relative sos-ring w-36 h-36 rounded-full bg-gradient-to-br from-red-500 to-red-700 hover:from-red-600 hover:to-red-800 text-white font-black text-3xl shadow-2xl shadow-red-600/50 flex flex-col items-center justify-center transition transform active:scale-95">
+                            <i class="fa-solid fa-phone-volume text-2xl mb-1"></i>
+                            SOS
+                        </button>
+                        <span class="text-xs text-slate-400 mt-5">اضغط لتجربة إرسال نداء استغاثة تجريبي</span>
+                    </div>
+
+                    <!-- صندوق نتيجة SOS (يظهر عند الضغط) -->
+                    <div id="sos-feedback" class="hidden mt-4 p-4 rounded-2xl bg-alert/15 border border-alert/40 text-sm text-red-200">
+                        <div class="flex items-center gap-2 font-bold text-white mb-1">
+                            <i class="fa-solid fa-satellite-dish text-alert animate-pulse"></i>
+                            تم إرسال نداء SOS التجريبي بنجاح!
+                        </div>
+                        <p class="text-xs leading-relaxed">
+                            تمت مشاركة الإحداثيات (ولاية الجلفة - 34.6728° N, 3.2630° E) مع 3 جهات اتصال عائلية موثوقة.
+                            <br><span class="text-slate-400">(تبقى خدمات الطوارئ الرسمية هي المرجع الأساسي).</span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. خدمة AMANI REPORT (بلّغ عن خطر) ==================== -->
+    <section id="report" class="py-24 px-4 sm:px-8 bg-navy-900/50 relative border-y border-slate-800/80">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-14 blur-in">
+                <span class="text-alert font-bold text-sm uppercase tracking-wider">مشاركة مجتمعية للسلامة</span>
+                <h2 class="text-3xl sm:text-5xl font-black text-white mt-2 mb-4">AMANI REPORT – بلّغ عن خطر</h2>
+                <p class="text-slate-400 text-base">
+                    خدمة تتيح للمستخدمين الإبلاغ عن مشاكل الطرقات وإضافتها إلى الخريطة الرقمية لتحذير السائقين وترتيب أولويات الصيانة.
+                </p>
+            </div>
+
+            <!-- مسار حياة البلاغ (5 مراحل) -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mb-12 blur-in">
+                <div class="p-4 rounded-2xl bg-navy-950 border border-slate-800 text-center">
+                    <span class="w-8 h-8 rounded-full bg-electric text-white font-bold text-sm inline-flex items-center justify-center mb-2">1</span>
+                    <h4 class="text-sm font-bold text-white">إرسال البلاغ</h4>
+                    <p class="text-[11px] text-slate-400 mt-1">نوع المشكلة + الموقع</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-navy-950 border border-slate-800 text-center">
+                    <span class="w-8 h-8 rounded-full bg-amber-500 text-white font-bold text-sm inline-flex items-center justify-center mb-2">2</span>
+                    <h4 class="text-sm font-bold text-white">التحقق</h4>
+                    <p class="text-[11px] text-slate-400 mt-1">مراجعة ومنع التكرار</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-navy-950 border border-slate-800 text-center">
+                    <span class="w-8 h-8 rounded-full bg-blue-500 text-white font-bold text-sm inline-flex items-center justify-center mb-2">3</span>
+                    <h4 class="text-sm font-bold text-white">الخريطة</h4>
+                    <p class="text-[11px] text-slate-400 mt-1">إظهار البلاغ للسائقين</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-navy-950 border border-slate-800 text-center">
+                    <span class="w-8 h-8 rounded-full bg-purple-500 text-white font-bold text-sm inline-flex items-center justify-center mb-2">4</span>
+                    <h4 class="text-sm font-bold text-white">الإحالة</h4>
+                    <p class="text-[11px] text-slate-400 mt-1">للجهة المختصة رسمياً</p>
+                </div>
+                <div class="p-4 rounded-2xl bg-navy-950 border border-slate-800 text-center col-span-2 sm:col-span-1">
+                    <span class="w-8 h-8 rounded-full bg-safe text-white font-bold text-sm inline-flex items-center justify-center mb-2">5</span>
+                    <h4 class="text-sm font-bold text-white">المتابعة</h4>
+                    <p class="text-[11px] text-slate-400 mt-1">قيد أو تمت المعالجة</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                <!-- نموذج إرسال البلاغ -->
+                <div class="lg:col-span-5 rounded-3xl bg-navy-950 border border-slate-700/80 p-7 blur-in">
+                    <h3 class="text-xl font-bold text-white mb-5 flex items-center gap-2">
+                        <i class="fa-solid fa-plus-circle text-electric"></i> أضف بلاغاً جديداً (تجريبي)
+                    </h3>
+                    <form id="report-form" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-300 mb-2">نوع المشكلة / الخطر</label>
+                            <select id="report-type" class="w-full rounded-xl bg-navy-900 border border-slate-700 text-white px-4 py-3 text-sm focus:outline-none focus:border-electric transition">
+                                <option value="الحفر وتلف الطريق">الحفر وتلف الطريق</option>
+                                <option value="عوائق ومياه">عوائق وتجمعات مياه</option>
+                                <option value="إشارات وإنارة">تعطل إشارات المرور وضعف الإنارة</option>
+                                <option value="منعرج خطير">منعرج خطير أو نقطة سوداء</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-300 mb-2">الموقع (الشارع / الطريق)</label>
+                            <input id="report-location" type="text" required placeholder="مثال: مدخل الجلفة الشمالي - الطريق الوطني رقم 1" class="w-full rounded-xl bg-navy-900 border border-slate-700 text-white px-4 py-3 text-sm focus:outline-none focus:border-electric transition">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-300 mb-2">وصف مختصر</label>
+                            <textarea id="report-desc" rows="3" required placeholder="اشرح الخطر باختصار لتنبيه السائقين..." class="w-full rounded-xl bg-navy-900 border border-slate-700 text-white px-4 py-3 text-sm focus:outline-none focus:border-electric transition"></textarea>
+                        </div>
+                        <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-l from-alert to-red-600 hover:from-red-600 hover:to-alert text-white font-bold text-sm shadow-lg shadow-alert/25 flex items-center justify-center gap-2 transition">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            إرسال البلاغ إلى الخريطة
+                        </button>
+                    </form>
+                </div>
+
+                <!-- قائمة البلاغات المباشرة -->
+                <div class="lg:col-span-7 rounded-3xl bg-navy-950 border border-slate-700/80 p-7 blur-in" style="transition-delay: 0.15s;">
+                    <div class="flex items-center justify-between mb-5">
+                        <h3 class="text-xl font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-list-check text-safe"></i> البلاغات النشطة على الخريطة
+                        </h3>
+                        <span id="reports-count" class="px-3 py-1 rounded-full bg-electric/15 text-electric text-xs font-bold">3 بلاغات</span>
+                    </div>
+
+                    <div id="reports-list" class="space-y-4 max-h-[380px] overflow-y-auto pl-2">
+                        <!-- بلاغ 1 -->
+                        <div class="p-4 rounded-2xl bg-navy-900/90 border border-slate-800 hover:border-slate-600 transition">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="font-bold text-white text-sm flex items-center gap-2">
+                                    <i class="fa-solid fa-road-barrier text-amber-400"></i> الحفر وتلف الطريق
+                                </span>
+                                <span class="px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30 text-[11px] font-bold">قيد التحقق</span>
+                            </div>
+                            <p class="text-xs text-slate-300 mb-2"><i class="fa-solid fa-location-dot text-electric ml-1"></i> الطريق الوطني رقم 1 - محيط مدينة الجلفة</p>
+                            <p class="text-xs text-slate-400">حفر عميقة في المسلك الأيمن تتطلب تخفيض السرعة خصوصاً ليلاً.</p>
+                        </div>
+
+                        <!-- بلاغ 2 -->
+                        <div class="p-4 rounded-2xl bg-navy-900/90 border border-slate-800 hover:border-slate-600 transition">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="font-bold text-white text-sm flex items-center gap-2">
+                                    <i class="fa-solid fa-traffic-light text-alert"></i> إشارات وإنارة
+                                </span>
+                                <span class="px-2.5 py-1 rounded-full bg-purple-500/15 text-purple-300 border border-purple-500/30 text-[11px] font-bold">تمت الإحالة</span>
+                            </div>
+                            <p class="text-xs text-slate-300 mb-2"><i class="fa-solid fa-location-dot text-electric ml-1"></i> مفترق طرق حي بوتريفيس - الجلفة</p>
+                            <p class="text-xs text-slate-400">توقف إشارة المرور عن العمل مع ضعف الإنارة العمومية ليلاً.</p>
+                        </div>
+
+                        <!-- بلاغ 3 -->
+                        <div class="p-4 rounded-2xl bg-navy-900/90 border border-slate-800 hover:border-slate-600 transition">
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                <span class="font-bold text-white text-sm flex items-center gap-2">
+                                    <i class="fa-solid fa-water text-blue-400"></i> عوائق ومياه
+                                </span>
+                                <span class="px-2.5 py-1 rounded-full bg-safe/15 text-safe border border-safe/30 text-[11px] font-bold">تمت المعالجة</span>
+                            </div>
+                            <p class="text-xs text-slate-300 mb-2"><i class="fa-solid fa-location-dot text-electric ml-1"></i> النفق الأرضي - وسط المدينة</p>
+                            <p class="text-xs text-slate-400">تجمع مياه الأمطار، تم التدخل وفتح المسار بشكل آمن.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. التجربة الميدانية والميزانية (Count Up Stats) ==================== -->
+    <section id="stats" class="py-24 px-4 sm:px-8 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-16 blur-in">
+                <span class="text-safe font-bold text-sm uppercase tracking-wider">التنفيذ الميداني والتخطيط</span>
+                <h2 class="text-3xl sm:text-5xl font-black text-white mt-2 mb-4">التجربة الميدانية في ولاية الجلفة والميزانية</h2>
+                <p class="text-slate-400 text-base">
+                    نقطة انطلاق مقترحة عبر تجربة محدودة لقياس دقة التنبيهات ورضا المستخدمين قبل التوسع الوطني.
+                </p>
+            </div>
+
+            <!-- أرقام Count Up -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
+                <div class="p-8 rounded-3xl bg-gradient-to-br from-navy-800 to-navy-900 border border-electric/30 text-center glow-blue">
+                    <div class="text-5xl sm:text-6xl font-black text-electric mb-2">
+                        +<span class="count-up" data-target="100">0</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">مستخدم تجريبي</h3>
+                    <p class="text-xs text-slate-400 mt-1">في التجربة الميدانية الأولى بولاية الجلفة</p>
+                </div>
+
+                <div class="p-8 rounded-3xl bg-gradient-to-br from-navy-800 to-navy-900 border border-safe/30 text-center glow-safe">
+                    <div class="text-5xl sm:text-6xl font-black text-safe mb-2">
+                        <span class="count-up" data-target="30">0</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">مركبة مشاركة</h3>
+                    <p class="text-xs text-slate-400 mt-1">لقياس استهلاك البطارية والبيانات والإنذارات الخاطئة</p>
+                </div>
+
+                <div class="p-8 rounded-3xl bg-gradient-to-br from-navy-800 to-navy-900 border border-amber-500/30 text-center shadow-xl">
+                    <div class="text-4xl sm:text-5xl font-black text-amber-400 mb-2">
+                        <span class="count-up" data-target="800000">0</span> <span class="text-2xl">دج</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white">الميزانية الأولية المستهدفة</h3>
+                    <p class="text-xs text-slate-400 mt-1">النطاق التقديري: 580,000 إلى 1,060,000 دج</p>
+                </div>
+            </div>
+
+            <!-- توزيع بنود الميزانية -->
+            <div class="rounded-3xl bg-navy-900/80 border border-slate-800 p-8 blur-in">
+                <h3 class="text-xl font-bold text-white mb-6 flex items-center gap-2">
+                    <i class="fa-solid fa-chart-pie text-amber-400"></i> أهم بنود إنفاق النسخة الأولية (MVP)
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div>
+                        <div class="flex justify-between text-sm font-bold mb-2">
+                            <span class="text-slate-200">تطوير التطبيق</span>
+                            <span class="text-electric">250–450 ألف دج</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-navy-950 rounded-full overflow-hidden">
+                            <div class="h-full bg-electric rounded-full" style="width: 45%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm font-bold mb-2">
+                            <span class="text-slate-200">التنبيهات والاختبارات</span>
+                            <span class="text-safe">90–170 ألف دج</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-navy-950 rounded-full overflow-hidden">
+                            <div class="h-full bg-safe rounded-full" style="width: 22%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm font-bold mb-2">
+                            <span class="text-slate-200">الخادم والخرائط</span>
+                            <span class="text-purple-400">70–140 ألف دج</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-navy-950 rounded-full overflow-hidden">
+                            <div class="h-full bg-purple-400 rounded-full" style="width: 18%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm font-bold mb-2">
+                            <span class="text-slate-200">التصميم والهوية</span>
+                            <span class="text-amber-400">50–100 ألف دج</span>
+                        </div>
+                        <div class="w-full h-2.5 bg-navy-950 rounded-full overflow-hidden">
+                            <div class="h-full bg-amber-400 rounded-full" style="width: 15%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. الفئات المستهدفة والتقنيات (Tilt In 3D Grid) ==================== -->
+    <section id="tech" class="py-24 px-4 sm:px-8 bg-navy-900/40 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-3xl mx-auto mb-16 blur-in">
+                <span class="text-electric font-bold text-sm uppercase tracking-wider">البنية التحتية والسوق</span>
+                <h2 class="text-3xl sm:text-5xl font-black text-white mt-2 mb-4">الفئات المستهدفة، التقنيات، وحماية البيانات</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 tilt-perspective">
+                <!-- الفئات المستهدفة -->
+                <div class="tilt-in rounded-3xl bg-navy-950 border border-slate-800 p-8 hover:border-electric/50 transition" style="transition-delay: 0.05s;">
+                    <div class="w-12 h-12 rounded-2xl bg-electric/15 text-electric flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">سوق متعدد الأطراف</h3>
+                    <ul class="space-y-3 text-sm text-slate-300">
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-electric mt-1"></i> <span><strong>الأفراد والعائلات:</strong> الطمأنينة، التنبيهات و SOS.</span></li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-electric mt-1"></i> <span><strong>شركات النقل والتوزيع:</strong> مؤشرات قيادة وتقارير أسطول.</span></li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-electric mt-1"></i> <span><strong>المؤسسات:</strong> متابعة المركبات والصيانة الدورية.</span></li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-electric mt-1"></i> <span><strong>شركات التأمين:</strong> شراكات لتحفيز القيادة الآمنة.</span></li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-check text-electric mt-1"></i> <span><strong>الجهات العمومية:</strong> مؤشرات تدعم برامج السلامة.</span></li>
+                    </ul>
+                </div>
+
+                <!-- التقنيات المقترحة -->
+                <div class="tilt-in rounded-3xl bg-navy-950 border border-slate-800 p-8 hover:border-safe/50 transition" style="transition-delay: 0.2s;">
+                    <div class="w-12 h-12 rounded-2xl bg-safe/15 text-safe flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-code"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">التقنيات المقترحة</h3>
+                    <div class="flex flex-wrap gap-2.5">
+                        <span class="px-3.5 py-2 rounded-xl bg-navy-900 border border-slate-700 text-xs font-bold text-slate-200"><i class="fa-brands fa-flutter text-blue-400 ml-1"></i> Flutter</span>
+                        <span class="px-3.5 py-2 rounded-xl bg-navy-900 border border-slate-700 text-xs font-bold text-slate-200"><i class="fa-solid fa-database text-electric ml-1"></i> PostgreSQL</span>
+                        <span class="px-3.5 py-2 rounded-xl bg-navy-900 border border-slate-700 text-xs font-bold text-slate-200"><i class="fa-solid fa-map text-safe ml-1"></i> OpenStreetMap</span>
+                        <span class="px-3.5 py-2 rounded-xl bg-navy-900 border border-slate-700 text-xs font-bold text-slate-200"><i class="fa-solid fa-location-crosshairs text-amber-400 ml-1"></i> GPS</span>
+                        <span class="px-3.5 py-2 rounded-xl bg-navy-900 border border-slate-700 text-xs font-bold text-slate-200"><i class="fa-solid fa-compass text-purple-400 ml-1"></i> Accelerometer / Gyroscope</span>
+                        <span class="px-3.5 py-2 rounded-xl bg-navy-900 border border-slate-700 text-xs font-bold text-slate-200"><i class="fa-solid fa-bell text-alert ml-1"></i> Firebase Cloud Messaging</span>
+                    </div>
+                </div>
+
+                <!-- مبادئ حماية البيانات -->
+                <div class="tilt-in rounded-3xl bg-navy-950 border border-slate-800 p-8 hover:border-purple-500/50 transition" style="transition-delay: 0.35s;">
+                    <div class="w-12 h-12 rounded-2xl bg-purple-500/15 text-purple-400 flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-user-lock"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-4">حماية البيانات والخصوصية</h3>
+                    <ul class="space-y-3 text-sm text-slate-300">
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-shield-check text-safe mt-1"></i> موافقة واضحة ومسبقة من المستخدم.</li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-shield-check text-safe mt-1"></i> جمع الحد الأدنى من البيانات وتشفيرها.</li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-shield-check text-safe mt-1"></i> تحكم كامل للمستخدم في مشاركة الموقع.</li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-shield-check text-safe mt-1"></i> احترام التشريع الجزائري لحماية البيانات الشخصية.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 9. تذييل الصفحة (Footer) ==================== -->
+    <footer class="py-12 px-4 sm:px-8 border-t border-slate-800/90 bg-navy-950">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-right">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-electric to-blue-700 flex items-center justify-center">
+                    <i class="fa-solid fa-shield-halved text-white text-lg"></i>
+                </div>
+                <div>
+                    <span class="text-lg font-black text-white">AMANI <span class="text-electric">DRIVE</span></span>
+                    <span class="block text-xs text-safe font-bold">الأمان يبدأ قبل الانطلاق</span>
+                </div>
+            </div>
+
+            <div class="text-sm text-slate-400">
+                جميع الحقوق محفوظة &copy; <span id="year">2026</span> لـ <strong class="text-white">باكرية ادريس</strong>
+                <span class="text-electric mr-1">(@bakria_idris)</span>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <a href="#hero" class="w-10 h-10 rounded-xl bg-navy-900 border border-slate-800 hover:border-electric text-slate-400 hover:text-electric flex items-center justify-center transition" title="العودة للأعلى">
+                    <i class="fa-solid fa-arrow-up"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== JavaScript للتفاعلات وحركات التمرير ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // تحديث السنة الحالية
+            document.getElementById('year').textContent = new Date().getFullYear();
+
+            // 1. القائمة المنسدلة للهواتف
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+
+            // 2. Shrink Header & Zoom Out Hero on Scroll
+            const header = document.getElementById('main-header');
+            const heroTarget = document.getElementById('hero-zoom-target');
+
+            window.addEventListener('scroll', () => {
+                const scrollY = window.scrollY;
+
+                // Shrink Header
+                if (scrollY > 50) {
+                    header.classList.add('header-shrunk');
+                } else {
+                    header.classList.remove('header-shrunk');
+                }
+
+                // Zoom Out Hero
+                if (heroTarget && scrollY < 900) {
+                    const scale = Math.max(0.84, 1 - scrollY / 3500);
+                    const opacity = Math.max(0.25, 1 - scrollY / 950);
+                    heroTarget.style.transform = `scale(${scale}) translateY(${scrollY * 0.12}px)`;
+                    heroTarget.style.opacity = opacity;
+                }
+            }, { passive: true });
+
+            // 3. IntersectionObserver (Blur In & Tilt In)
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.15,
+                rootMargin: '0px 0px -40px 0px'
+            });
+
+            document.querySelectorAll('.blur-in, .tilt-in').forEach(el => {
+                revealObserver.observe(el);
+            });
+
+            // 4. Count Up Animation
+            const countObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const counter = entry.target;
+                        const target = parseInt(counter.getAttribute('data-target'), 10);
+                        const duration = 1800; // ملي ثانية
+                        const startTime = performance.now();
+
+                        const updateCount = (currentTime) => {
+                            const elapsed = currentTime - startTime;
+                            const progress = Math.min(elapsed / duration, 1);
+                            // Ease out cubic
+                            const eased = 1 - Math.pow(1 - progress, 3);
+                            const currentVal = Math.floor(eased * target);
+                            counter.textContent = currentVal.toLocaleString('en-US');
+
+                            if (progress < 1) {
+                                requestAnimationFrame(updateCount);
+                            } else {
+                                counter.textContent = target.toLocaleString('en-US');
+                            }
+                        };
+                        requestAnimationFrame(updateCount);
+                        observer.unobserve(counter);
+                    }
+                });
+            }, { threshold: 0.4 });
+
+            document.querySelectorAll('.count-up').forEach(el => {
+                countObserver.observe(el);
+            });
+
+            // 5. محاكي تنبيه السرعة الوقائي
+            const speedSlider = document.getElementById('speed-slider');
+            const speedValue = document.getElementById('speed-value');
+            const speedBadge = document.getElementById('speed-status-badge');
+            const speedCard = document.getElementById('speed-card');
+
+            speedSlider.addEventListener('input', (e) => {
+                const val = parseInt(e.target.value, 10);
+                speedValue.textContent = val;
+
+                if (val <= 80) {
+                    speedValue.className = 'text-7xl sm:text-8xl font-black text-safe transition-colors duration-300';
+                    speedBadge.className = 'mt-6 px-5 py-2 rounded-full bg-safe/15 border border-safe/40 text-safe font-bold text-sm flex items-center gap-2 transition-all duration-300';
+                    speedBadge.innerHTML = '<i class="fa-solid fa-circle-check"></i><span>سرعة آمنة ضمن الحد القانوني</span>';
+                    speedCard.classList.remove('glow-alert', 'border-alert/60');
+                } else if (val <= 95) {
+                    speedValue.className = 'text-7xl sm:text-8xl font-black text-amber-400 transition-colors duration-300';
+                    speedBadge.className = 'mt-6 px-5 py-2 rounded-full bg-amber-500/15 border border-amber-500/40 text-amber-400 font-bold text-sm flex items-center gap-2 transition-all duration-300';
+                    speedBadge.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i><span>تنبيه وقائي: لقد اقتربت من تجاوز الحد (80 كم/س)</span>';
+                    speedCard.classList.remove('glow-alert', 'border-alert/60');
+                } else {
+                    speedValue.className = 'text-7xl sm:text-8xl font-black text-alert transition-colors duration-300';
+                    speedBadge.className = 'mt-6 px-5 py-2 rounded-full bg-alert/20 border border-alert/60 text-alert font-bold text-sm flex items-center gap-2 transition-all duration-300 animate-pulse';
+                    speedBadge.innerHTML = '<i class="fa-solid fa-bell"></i><span>خطر! تجاوز الحد القانوني – يرجى تخفيض السرعة</span>';
+                    speedCard.classList.add('glow-alert', 'border-alert/60');
+                }
+            });
+
+            // 6. زر SOS العائلي
+            const sosBtn = document.getElementById('sos-btn');
+            const sosFeedback = document.getElementById('sos-feedback');
+            sosBtn.addEventListener('click', () => {
+                sosFeedback.classList.remove('hidden');
+                sosFeedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            });
+
+            // 7. نموذج إضافة بلاغ AMANI REPORT
+            const reportForm = document.getElementById('report-form');
+            const reportsList = document.getElementById('reports-list');
+            const reportsCount = document.getElementById('reports-count');
+            let count = 3;
+
+            reportForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const type = document.getElementById('report-type').value;
+                const location = document.getElementById('report-location').value.trim();
+                const desc = document.getElementById('report-desc').value.trim();
+
+                if (!location || !desc) return;
+
+                let iconClass = 'fa-road-barrier text-amber-400';
+                if (type.includes('مياه')) iconClass = 'fa-water text-blue-400';
+                if (type.includes('إشارات')) iconClass = 'fa-traffic-light text-alert';
+                if (type.includes('منعرج')) iconClass = 'fa-triangle-exclamation text-alert';
+
+                const newReport = document.createElement('div');
+                newReport.className = 'p-4 rounded-2xl bg-navy-900/90 border border-electric/60 transition animate-[fadeIn_0.5s_ease]';
+                newReport.innerHTML = `
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="font-bold text-white text-sm flex items-center gap-2">
+                            <i class="fa-solid ${iconClass}"></i> ${type}
+                        </span>
+                        <span class="px-2.5 py-1 rounded-full bg-electric/20 text-electric border border-electric/40 text-[11px] font-bold">تم الإرسال • قيد التحقق</span>
+                    </div>
+                    <p class="text-xs text-slate-300 mb-2"><i class="fa-solid fa-location-dot text-electric ml-1"></i> ${location}</p>
+                    <p class="text-xs text-slate-400">${desc}</p>
+                `;
+
+                reportsList.prepend(newReport);
+                count++;
+                reportsCount.textContent = `${count} بلاغات`;
+                reportForm.reset();
+            });
+        });
+    </script>
 </body>
 </html>
