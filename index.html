@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AMANI DRIVE | منظومة رقمية للسلامة المرورية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070b12;
+      --surface: #0e1624;
+      --surface-2: #152033;
+      --text: #f3f6fb;
+      --muted: #9fb0c8;
+      --accent: #ef4444;
+      --accent-2: #06b6d4;
+      --ok: #10b981;
+      --border: rgba(255, 255, 255, 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Cairo", sans-serif;
+      background: radial-gradient(circle at 15% 10%, #132238 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 11, 18, 0.78);
+      border-bottom: 1px solid var(--border);
+      transition: padding 0.25s ease;
+      padding: 16px 6%;
+    }
+    header.shrink { padding: 10px 6%; }
+
+    .nav {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand span {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 14px var(--accent);
+    }
+    .nav-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    main { max-width: 1200px; margin: 0 auto; padding: 0 6% 80px; }
+
+    .hero {
+      padding: 72px 0 56px;
+      text-align: center;
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(6, 182, 212, 0.14);
+      border: 1px solid rgba(6, 182, 212, 0.35);
+      color: #67e8f9;
+      font-size: 0.85rem;
+      margin-bottom: 18px;
+    }
+    h1 {
+      font-size: clamp(2rem, 4.5vw, 3.3rem);
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 16px;
+    }
+    .hero p {
+      max-width: 760px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+    .actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px 22px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.18s ease, opacity 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+      margin: 36px 0 64px;
+    }
+    .stat {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      text-align: center;
+    }
+    .stat .num { font-size: 2rem; font-weight: 800; color: var(--accent-2); }
+    .stat .lbl { color: var(--muted); font-size: 0.92rem; }
+
+    section { margin-top: 64px; }
+    .sec-title { font-size: 1.65rem; font-weight: 800; margin-bottom: 8px; }
+    .sec-sub { color: var(--muted); margin-bottom: 24px; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      opacity: 0;
+      transform: translateY(22px) scale(0.98);
+      filter: blur(4px);
+      transition: all 0.55s ease;
+    }
+    .card.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      filter: blur(0);
+    }
+    .card h3 { font-size: 1.15rem; margin-bottom: 8px; color: #fff; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+
+    .sim-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 26px;
+    }
+    .panel {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+    .speed-readout {
+      font-size: 2.6rem;
+      font-weight: 800;
+      margin: 10px 0;
+      color: var(--ok);
+    }
+    .speed-readout.warn { color: var(--accent); }
+    input[type="range"], input, select, textarea {
+      width: 100%;
+      margin-top: 8px;
+      font-family: inherit;
+    }
+    input, select, textarea {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .status-msg {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      font-size: 0.9rem;
+      display: none;
+    }
+    .status-msg.alert {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+    }
+
+    .reports-list {
+      margin-top: 18px;
+      display: grid;
+      gap: 12px;
+    }
+    .report-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      background: rgba(6, 182, 212, 0.18);
+      color: #67e8f9;
+      align-self: flex-start;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 6%;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <header id="header">
+    <nav class="nav">
+      <div class="brand"><span></span> AMANI DRIVE</div>
+      <div class="nav-links">
+        <a href="#pillars">المنظومة</a>
+        <a href="#simulator">محاكي السرعة و SOS</a>
+        <a href="#report">AMANI REPORT</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="badge">الأمان يبدأ قبل الانطلاق • إعداد: باكرية إدريس</div>
+      <h1>من تطبيق لحماية السائق إلى منظومة رقمية للسلامة المرورية</h1>
+      <p>
+        منصة وقائية تجمع التنبيهات الذكية، خريطة المخاطر، زر الطوارئ العائلي، ومتابعة بلاغات الطرق
+        مع احترام الخصوصية والمرجع الرسمي لخدمات الطوارئ.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#simulator">جرّب المحاكي و SOS</a>
+        <a class="btn btn-ghost" href="#report">إرسال بلاغ طريق</a>
+      </div>
+    </section>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="num" data-target="100">0</div>
+        <div class="lbl">مستخدم تجريبي مستهدف (الجلفة)</div>
+      </div>
+      <div class="stat">
+        <div class="num" data-target="30">0</div>
+        <div class="lbl">مركبة في التجربة الميدانية</div>
+      </div>
+      <div class="stat">
+        <div class="num" data-target="3">0</div>
+        <div class="lbl">مكونات متكاملة (APP / BOX / ROAD)</div>
+      </div>
+    </div>
+
+    <section id="pillars">
+      <h2 class="sec-title">مكونات المنظومة</h2>
+      <p class="sec-sub">تكامل عملي يبدأ من السائق وصولاً إلى المؤسسات ورقمنة الطرق.</p>
+      <div class="grid-3">
+        <article class="card">
+          <h3>AMANI DRIVE APP</h3>
+          <p>مراقبة القيادة، تنبيهات السرعة الوقائية، نظام النقاط AMANI POINTS، وتذكيرات الصيانة.</p>
+        </article>
+        <article class="card">
+          <h3>AMANI BOX</h3>
+          <p>جهاز مستقل داخل المركبة لرفع استمرارية جمع البيانات والاتصال في المراحل المتقدمة.</p>
+        </article>
+        <article class="card">
+          <h3>AMANI ROAD</h3>
+          <p>تحليل مؤشرات الطرق والبلاغات المجمعة لدعم الوقاية وتحديد أولويات الصيانة بالتنسيق الرسمي.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="simulator">
+      <h2 class="sec-title">محاكي التنبيه و SOS العائلي</h2>
+      <p class="sec-sub">اختبار توضيحي للتنبيه الوقائي ومشاركة الموقع عند الطوارئ.</p>
+      <div class="sim-box">
+        <div class="panel">
+          <h3>تنبيه السرعة الوقائي</h3>
+          <div class="speed-readout" id="speedReadout">70 كم/س</div>
+          <label for="speedRange">الحد القانوني المرجعي: 90 كم/س</label>
+          <input type="range" id="speedRange" min="0" max="150" value="70" />
+          <div class="status-msg alert" id="speedAlert">
+            تحذير وقائي: تم تجاوز الحد المرجعي للسرعة (90 كم/س).
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>زر SOS العائلي</h3>
+          <p style="color: var(--muted); font-size: 0.92rem; margin-bottom: 14px;">
+            إرسال موقع تقريبي لجهات الاتصال المحددة مسبقاً (تنبيه تجريبي وليس بديلاً عن الطوارئ الرسمية).
+          </p>
+          <button class="btn btn-primary" id="sosBtn" type="button">تفعيل SOS العائلي</button>
+          <div class="status-msg alert" id="sosMsg"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="report">
+      <h2 class="sec-title">AMANI REPORT – بلّغ عن خطر</h2>
+      <p class="sec-sub">أضف بلاغاً حول حفر، عوائق، مياه، أو تعطل إنارة مع تتبع حالته محلياً.</p>
+      <form class="sim-box" id="reportForm">
+        <div class="panel">
+          <label for="issueType">نوع المشكلة</label>
+          <select id="issueType" required>
+            <option value="حفر وتلف الطريق">حفر وتلف الطريق</option>
+            <option value="عوائق ومياه">عوائق ومياه</option>
+            <option value="إشارات وإنارة">إشارات وإنارة</option>
+          </select>
+
+          <label for="locationInput" style="display:block; margin-top:12px;">الموقع / المقطع</label>
+          <input id="locationInput" type="text" placeholder="مثال: مدخل الجلفة الشمالي" required />
+        </div>
+
+        <div class="panel">
+          <label for="descInput">وصف مختصر</label>
+          <textarea id="descInput" rows="3" placeholder="صف المشكلة باختصار..." required></textarea>
+          <button class="btn btn-primary" style="margin-top: 12px;" type="submit">إرسال البلاغ</button>
+          <div class="status-msg" id="reportMsg">تم تسجيل البلاغ وحالته: قيد التحقق.</div>
+        </div>
+      </form>
+
+      <div class="reports-list" id="reportsList"></div>
+    </section>
+  </main>
+
+  <footer>
+    AMANI DRIVE — نموذج أولي تفاعلي للعرض التوضيحي (الأمان يبدأ قبل الانطلاق)
+  </footer>
+
+  <script>
+    const header = document.getElementById("header");
+    const hero = document.getElementById("hero");
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY;
+      header.classList.toggle("shrink", y > 40);
+      const scale = Math.max(0.94, 1 - y * 0.00025);
+      const opacity = Math.max(0.45, 1 - y * 0.0012);
+      hero.style.transform = `scale(${scale})`;
+      hero.style.opacity = opacity;
+    });
+
+    const cards = document.querySelectorAll(".card");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add("show");
+      });
+    }, { threshold: 0.15 });
+    cards.forEach((c) => observer.observe(c));
+
+    const counters = document.querySelectorAll(".num");
+    let counted = false;
+    const statsObs = new IntersectionObserver((entries) => {
+      if (entries.some((e) => e.isIntersecting) && !counted) {
+        counted = true;
+        counters.forEach((el) => {
+          const target = Number(el.dataset.target);
+          let current = 0;
+          const step = Math.max(1, Math.ceil(target / 30));
+          const timer = setInterval(() => {
+            current += step;
+            if (current >= target) {
+              el.textContent = target;
+              clearInterval(timer);
+            } else {
+              el.textContent = current;
+            }
+          }, 30);
+        });
+      }
+    }, { threshold: 0.3 });
+    if (counters.length) statsObs.observe(counters[0].parentElement);
+
+    const speedRange = document.getElementById("speedRange");
+    const speedReadout = document.getElementById("speedReadout");
+    const speedAlert = document.getElementById("speedAlert");
+    const updateSpeed = () => {
+      const val = Number(speedRange.value);
+      speedReadout.textContent = `${val} كم/س`;
+      const over = val > 90;
+      speedReadout.classList.toggle("warn", over);
+      speedAlert.style.display = over ? "block" : "none";
+    };
+    speedRange.addEventListener("input", updateSpeed);
+    updateSpeed();
+
+    const sosBtn = document.getElementById("sosBtn");
+    const sosMsg = document.getElementById("sosMsg");
+    sosBtn.addEventListener("click", () => {
+      const time = new Date().toLocaleTimeString("ar-DZ");
+      sosMsg.textContent = `تم إرسال تنبيه SOS تجريبي إلى جهات الاتصال المحددة الساعة ${time}.`;
+      sosMsg.style.display = "block";
+    });
+
+    const STORAGE_KEY = "amani_drive_reports_v1";
+    const reportForm = document.getElementById("reportForm");
+    const reportsList = document.getElementById("reportsList");
+    const reportMsg = document.getElementById("reportMsg");
+
+    const loadReports = () => {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [
+          { type: "حفر وتلف الطريق", location: "الجلفة - الطريق الوطني 1", desc: "تشققات تحتاج متابعة", status: "قيد التحقق" }
+        ];
+      } catch {
+        return [];
+      }
+    };
+
+    const renderReports = () => {
+      const items = loadReports();
+      reportsList.innerHTML = items.map((r) => `
+        <div class="report-item">
+          <div>
+            <strong>${r.type}</strong> — <span>${r.location}</span>
+            <div style="color: var(--muted); font-size: 0.9rem;">${r.desc}</div>
+          </div>
+          <span class="pill">${r.status}</span>
+        </div>
+      `).join("");
+    };
+
+    reportForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const items = loadReports();
+      items.unshift({
+        type: document.getElementById("issueType").value,
+        location: document.getElementById("locationInput").value.trim(),
+        desc: document.getElementById("descInput").value.trim(),
+        status: "قيد التحقق"
+      });
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items.slice(0, 20)));
+      reportForm.reset();
+      reportMsg.style.display = "block";
+      renderReports();
+    });
+
+    renderReports();
+  </script>
+</body>
+</html>
